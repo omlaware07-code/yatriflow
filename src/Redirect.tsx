@@ -6,7 +6,7 @@ import ImpactStats from './ImpactStats'
 function defaultDate() {
   const date = new Date()
   date.setDate(date.getDate() + 30)
-  return date.toISOString().slice(0, 10)
+  return date.toLocaleDateString('en-CA')
 }
 
 function prettyDate(value: string) {
@@ -49,7 +49,7 @@ function reason(
 
 export default function Redirect() {
   const { destinations, loading: listLoading } = useDestinations()
-  const { status, alternatives, loading, error, check } = useRedirect()
+  const { status, alternatives, loading, error, check, reset } = useRedirect()
 
   const [destinationId, setDestinationId] = useState<number | ''>('')
   const [date, setDate] = useState(defaultDate())
@@ -80,7 +80,7 @@ export default function Redirect() {
 
       <ImpactStats />
 
-      <form className="planner-form" onSubmit={submit}>
+      <form className="planner-form" onSubmit={submit} onChange={() => { reset(); setChecked(false) }}>
         <div>
           <label htmlFor="plan-destination">Where are you planning to go?</label>
           <select

@@ -69,8 +69,8 @@ Create `.env.local` in the project root:
 
 Then run the migrations in the Supabase SQL editor, in order:
 
-1. `yatriflow_phase0.sql` — schema, RLS policies, 62 seeded destinations
-2. `yatriflow_phase1.sql` — crowd model and redirect engine
+1. `phase0.sql` — schema, RLS policies, 62 seeded destinations
+2. `phase1.sql` — crowd model and redirect engine
 
 Verify with:
 
