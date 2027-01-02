@@ -1,0 +1,15 @@
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "0 6 * * 1,4"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -s -o /dev/null -w "auth: %{http_code}\n" "https://tuensxtuymplxctuyncy.supabase.co/auth/v1/health" -H "apikey: sb_publishable_wicTLEgaz0KjdXJQQRia_w_70Tt-gf3"
+          curl -s -o /dev/null -w "data: %{http_code}\n" "https://tuensxtuymplxctuyncy.supabase.co/rest/v1/destinations?select=id&limit=1" -H "apikey: sb_publishable_wicTLEgaz0KjdXJQQRia_w_70Tt-gf3"
